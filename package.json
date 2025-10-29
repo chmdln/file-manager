@@ -1,0 +1,16 @@
+{
+  "name": "file-manager",
+  "version": "1.0.0",
+  "description": "File manager",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "type": "module",
+  "main": "main.js",
+  "scripts": { 
+    "start": "node src/main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
