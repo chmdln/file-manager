@@ -2,6 +2,7 @@ import os from 'node:os';
 
 const homeDir = os.homedir();
 let currDir = homeDir; 
+process.chdir(currDir);
 const args = process.argv.slice(2);
 export let userName = '';
 

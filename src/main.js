@@ -1,5 +1,6 @@
 import readline from 'node:readline';
-import { start, userName } from './start.js';
+import { userName, start } from './start.js';
+import { goUp } from './up.js';
 
 start();
 
@@ -25,5 +26,8 @@ rli.on('line', (userInput) => {
             console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
             rli.close();
             break;
+        case 'up':
+            goUp();
+            rli.prompt();
     }
 });
