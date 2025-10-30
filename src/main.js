@@ -9,6 +9,7 @@ import { cat } from './cat.js';
 import { add } from './add.js';
 import { mkdir } from './mkdir.js';
 import { rn } from './rn.js';
+import { cp } from './cp.js';
 
 
 
@@ -49,6 +50,8 @@ rli.on('line', async (userInput) => {
         await mkdir(args);
     } else if (command == 'rn') {
         await rn(args);
+    } else if (command == 'cp') {
+        await cp(args);
     }
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
