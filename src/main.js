@@ -10,6 +10,7 @@ import { add } from './add.js';
 import { mkdir } from './mkdir.js';
 import { rn } from './rn.js';
 import { cp } from './cp.js';
+import { mv } from './mv.js';
 
 
 
@@ -52,6 +53,8 @@ rli.on('line', async (userInput) => {
         await rn(args);
     } else if (command == 'cp') {
         await cp(args);
+    } else if (command == 'mv') {
+        await mv(args);
     }
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
