@@ -6,6 +6,7 @@ import { goUp } from './up.js';
 import { cd } from './cd.js';
 import { ls } from './ls.js';
 import { cat } from './cat.js';
+import { add } from './add.js';
 
 
 
@@ -39,6 +40,8 @@ rli.on('line', async (userInput) => {
         await ls(process.cwd()); 
     } else if (command == 'cat') {
         await cat(args);
+    } else if (command == 'add') {
+        await add(args);
     }
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);

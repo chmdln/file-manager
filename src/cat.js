@@ -1,5 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
+import { resolvePath } from './utils.js';
 
 export async function cat(args) {
   if (!args || args.length === 0) {
@@ -7,9 +8,10 @@ export async function cat(args) {
     return;
   }
 
-  let inputPath = args.join(' ').trim();
-  inputPath = inputPath.replace(/^['"]|['"]$/g, '');
-  const filePath = path.resolve(process.cwd(), inputPath);
+  // let inputPath = args.join(' ').trim();
+  // inputPath = inputPath.replace(/^['"]|['"]$/g, '');
+  // const filePath = path.resolve(process.cwd(), inputPath);
+  const filePath = resolvePath(args.join(' '), process.cwd());
 
   try {
     const readableStream = fs.createReadStream(filePath, { encoding: 'utf-8' });
