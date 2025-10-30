@@ -8,8 +8,6 @@ export async function add(args) {
   }
 
   const filePath = resolvePath(args[0], process.cwd());
-  console.log('Creating file at:', filePath);
-
   try {
     await fs.promises.writeFile(filePath, '', { flag: 'wx' });
   } catch (err) {
