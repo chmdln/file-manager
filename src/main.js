@@ -1,6 +1,14 @@
 import readline from 'node:readline';
+import os from 'node:os';
+
 import { userName, start } from './start.js';
 import { goUp } from './up.js';
+import { cd } from './cd.js';
+
+
+
+const homeDir = os.homedir();
+
 
 start();
 
@@ -12,7 +20,7 @@ const rli = readline.createInterface({
 
 rli.prompt();
 
-rli.on('line', (userInput) => {
+rli.on('line', async (userInput) => {
     const userInputTrimmed = userInput.trim();
     if (!userInputTrimmed) {
         rli.prompt();
@@ -21,13 +29,19 @@ rli.on('line', (userInput) => {
 
     const [command, ...args] = userInputTrimmed.split(' ');
 
-    switch (command) {
-        case 'exit':
-            console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
-            rli.close();
-            break;
-        case 'up':
-            goUp();
-            rli.prompt();
+    if (command == 'up') {
+        goUp();
+    } else if (command == 'cd') {
+        await cd(args); 
+    } else if (command == 'exit') {  
+        console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
+        rli.close();
+        return; 
+    }
+
+    if (!rli.closed) {
+        console.log(`You are currently in ${process.cwd()}`);
+        rli.prompt();
     }
 });
+
