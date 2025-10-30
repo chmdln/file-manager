@@ -11,7 +11,7 @@ export async function cat(args) {
   // let inputPath = args.join(' ').trim();
   // inputPath = inputPath.replace(/^['"]|['"]$/g, '');
   // const filePath = path.resolve(process.cwd(), inputPath);
-  const filePath = resolvePath(args.join(' '), process.cwd());
+  filePath = resolvePath(args[0], process.cwd());
 
   try {
     const readableStream = fs.createReadStream(filePath, { encoding: 'utf-8' });
