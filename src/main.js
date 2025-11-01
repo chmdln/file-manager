@@ -13,6 +13,7 @@ import { cp } from './cp.js';
 import { mv } from './mv.js';
 import { rm } from './rm.js';
 import { osInfo } from './os.js';
+import { hash } from './hash.js';
 
 
 
@@ -61,6 +62,8 @@ rli.on('line', async (userInput) => {
         await rm(args);
     } else if (command == 'os') {
         osInfo(args);
+    } else if (command == 'hash') {
+        await hash(args);
     }
 
     else if (command == 'exit') {  
