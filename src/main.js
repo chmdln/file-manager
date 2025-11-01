@@ -12,6 +12,7 @@ import { rn } from './rn.js';
 import { cp } from './cp.js';
 import { mv } from './mv.js';
 import { rm } from './rm.js';
+import { osInfo } from './os.js';
 
 
 
@@ -58,16 +59,23 @@ rli.on('line', async (userInput) => {
         await mv(args);
     } else if (command == 'rm') {
         await rm(args);
+    } else if (command == 'os') {
+        osInfo(args);
     }
+
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
         rli.close();
         return; 
     }
 
+    // handle invalid commands
+
     if (!rli.closed) {
         console.log(`You are currently in ${process.cwd()}`);
         rli.prompt();
     }
+
+
 });
 
