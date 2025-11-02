@@ -1,10 +1,11 @@
 import fs from 'node:fs';
+import { access } from 'node:fs/promises';
 import path from 'node:path';
 import { resolvePath } from './utils.js';
 
 export async function rn(args) {
-  if (args.length < 2) {
-    console.error('Error: Usage: rn path_to_file new_filename');
+  if (!args || args.length < 2) {
+    console.error('Invalid input.');
     return;
   }
 
@@ -13,9 +14,14 @@ export async function rn(args) {
   const destPath = path.join(path.dirname(srcPath), newFileName);
 
   try {
+    await access(srcPath, fs.constants.F_OK);
+    const stats = await fs.promises.stat(srcPath);
+    if (!stats.isFile()) {
+      console.error('Invalid input.');
+      return;
+    } 
     await fs.promises.rename(srcPath, destPath);
   } catch (err) {
-    if (err.code === 'EEXIST') console.error('Error: File already exists.');
-    else console.error(`Error: ${err.message}`);
+    console.error('Operation failed.');
   }
 }
