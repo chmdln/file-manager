@@ -1,8 +1,8 @@
 import os from 'node:os';
 
 export function osInfo(args) {
-    if (!args.length) {
-        console.error('Invalid input. Available options:');
+    if (!args || args.length !== 1) {
+        console.error('Invalid input.\nAvailable options:');
         console.error('--EOL, --cpus, --homedir, --username, --architecture');
         return;
     }
@@ -27,7 +27,7 @@ export function osInfo(args) {
     } else if (option === '--architecture') {
         console.log(`CPU architecture: ${os.arch()}`);
     } else {
-        console.error('Invalid input. Available options:');
+        console.error('Invalid input.\nAvailable options:');
         console.error('--EOL, --cpus, --homedir, --username, --architecture');
     }
 }

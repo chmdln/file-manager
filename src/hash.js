@@ -5,9 +5,12 @@ import { constants, access } from 'node:fs/promises';
 import fs from 'node:fs';
 import { resolvePath } from './utils.js';
 
-
-
 export async function hash(args) {
+    if (!args || args.length != 1) {
+        console.error('Invalid input.');
+        return; 
+    }
+    
     try {
         const filePath = resolvePath(args[0], process.cwd());
         try {
