@@ -4,7 +4,6 @@ import fsPromises from 'node:fs/promises';
 export async function ls(currDir) {
   try {
     const entries = await fsPromises.readdir(currDir, { withFileTypes: true });
-
     const directories = entries
       .filter(entry => entry.isDirectory())
       .map(entry => ({
@@ -22,8 +21,12 @@ export async function ls(currDir) {
       .sort((a, b) => a.Name.localeCompare(b.Name));
 
     const result = [...directories, ...files];
-    console.table(result);
+    if (result.length === 0) {
+      console.table([{ Name: '', Type: '' }]);
+    } else {
+      console.table(result);
+    }
   } catch (err) {
-    console.error('Error reading directory:', err.message);
+    console.error('Operation failed.');
   }
 }
