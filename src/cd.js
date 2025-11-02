@@ -2,18 +2,18 @@ import { resolvePath, safeStat } from './utils.js';
 
 export async function cd(args) {
     if (args.length !== 1) {
-        console.log('Invalid input');
+        console.error('Invalid input');
         return; 
     }
 
     const target = resolvePath(args[0], process.cwd());
     const stat = await safeStat(target);
     if (!stat) {
-        console.log('No such directory');
+        console.error('Operation failed.');
         return;
     }
     if (!stat.isDirectory()) {
-        console.log('Not a directory');
+        console.log('Invalid input.');
         return;
     }
     process.chdir(target);
