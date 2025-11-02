@@ -4,17 +4,18 @@ import { resolvePath } from './utils.js';
 
 
 export async function mv(args) {
-  if (args.length < 2) {
-    console.error('Error: Usage: mv path_to_file path_to_new_directory');
+  if (!args || args.length !== 2) {
+    console.error('Invalid input.');
     return;
   }
 
   const srcFilePath = resolvePath(args[0], process.cwd());
 
   try {
+    // cp uses Readable and Writable streams
     await cp(args);
     await fs.promises.unlink(srcFilePath);
   } catch (err) {
-    console.error(`Error: ${err.message}`);
+    // cp() already prints the error
   }
 }
