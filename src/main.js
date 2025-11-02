@@ -15,6 +15,7 @@ import { rm } from './rm.js';
 import { osInfo } from './os.js';
 import { hash } from './hash.js';
 import { compress } from './compress.js';
+import { decompress } from './decompress.js';
 
 
 
@@ -67,7 +68,9 @@ rli.on('line', async (userInput) => {
         await hash(args);
     } else if (command == 'compress') {
         await compress(args);
-    } 
+    } else if (command == 'decompress') {
+        await decompress(args);
+    }
 
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
