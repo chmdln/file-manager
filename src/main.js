@@ -14,6 +14,7 @@ import { mv } from './mv.js';
 import { rm } from './rm.js';
 import { osInfo } from './os.js';
 import { hash } from './hash.js';
+import { compress } from './compress.js';
 
 
 
@@ -64,7 +65,9 @@ rli.on('line', async (userInput) => {
         osInfo(args);
     } else if (command == 'hash') {
         await hash(args);
-    }
+    } else if (command == 'compress') {
+        await compress(args);
+    } 
 
     else if (command == 'exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
