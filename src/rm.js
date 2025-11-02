@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import { resolvePath } from './utils.js';
 
 export async function rm(args) {
-  if (!args.length) {
-    console.error('Error: Usage: rm path_to_file');
+  if (!args || args.length !== 1) {
+    console.error('Invalid input.');
     return;
   }
 
@@ -12,15 +12,11 @@ export async function rm(args) {
   try {
     const stat = await fs.promises.stat(filePath);
     if (!stat.isFile()) {
-      console.error('Error: Path is not a file.');
+      console.error('Invalid input.');
       return;
     }
     await fs.promises.unlink(filePath);
   } catch (err) {
-    if (err.code === 'ENOENT') {
-      console.error('Error: File does not exist.');
-    } else {
-      console.error(`Error: ${err.message}`);
-    }
+    console.error('Operation failed.');
   }
 }
