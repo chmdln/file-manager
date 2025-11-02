@@ -1,29 +1,26 @@
 import path from 'node:path';
-import fs from 'node:fs';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { resolvePath } from './utils.js';
 
 export async function cat(args) {
   if (!args || args.length === 0) {
-    console.error('Error: You must specify a file path.');
+    console.error('Invalid input.');
     return;
   }
 
-  // let inputPath = args.join(' ').trim();
-  // inputPath = inputPath.replace(/^['"]|['"]$/g, '');
-  // const filePath = path.resolve(process.cwd(), inputPath);
-  filePath = resolvePath(args[0], process.cwd());
-
+  const filePath = resolvePath(args[0], process.cwd());
   try {
-    const readableStream = fs.createReadStream(filePath, { encoding: 'utf-8' });
-
-    readableStream.on('error', (err) => {
-      console.error(`Error reading file: ${err.message}`);
-    });
-
+    const stats = await stat(filePath);
+    if (!stats.isFile()) {
+      console.error('Invalid input.');
+      return;
+    }
+    const readableStream = createReadStream(filePath, { encoding: 'utf-8' });
     readableStream.pipe(process.stdout);
     await new Promise((resolve) => readableStream.on('end', resolve));
 
   } catch (err) {
-    console.error(`Error: ${err.message}`);
+    console.error('Operation failed.');
   }
 }
