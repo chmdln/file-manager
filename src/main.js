@@ -18,11 +18,6 @@ import { compress } from './compress.js';
 import { decompress } from './decompress.js';
 
 
-
-
-const homeDir = os.homedir();
-
-
 start();
 
 const rli = readline.createInterface({
@@ -70,21 +65,26 @@ rli.on('line', async (userInput) => {
         await compress(args);
     } else if (command == 'decompress') {
         await decompress(args);
-    }
-
-    else if (command == 'exit') {  
+    } else if (command == '.exit') {  
         console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
         rli.close();
         return; 
+    } else {
+        console.error('Invalid input.')
     }
-
-    // handle invalid commands
 
     if (!rli.closed) {
         console.log(`You are currently in ${process.cwd()}`);
         rli.prompt();
     }
 
-
 });
+
+rli.on('SIGINT', () => {
+  console.log(`Thank you for using File Manager, ${userName}, goodbye!`);
+  rli.close();
+  process.exit(0);
+});
+
+
 
