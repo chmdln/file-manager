@@ -3,8 +3,8 @@ import path from 'node:path';
 import { resolvePath } from './utils.js';
 
 export async function cp(args) {
-  if (args.length < 2) {
-    console.error('Error: Usage: cp path_to_file path_to_new_directory');
+  if (!args || args.length < 2) {
+    console.error('Invalid input.');
     return;
   }
 
@@ -14,13 +14,13 @@ export async function cp(args) {
   try {
     const sourceStat = await fs.promises.stat(srcFilePath);
     if (!sourceStat.isFile()) {
-      console.error('Error: Source must be a file.');
+      console.error('Invalid input.');
       return;
     }
 
     const destStat = await fs.promises.stat(destDir);
     if (!destStat.isDirectory()) {
-      console.error('Error: Destination must be a directory.');
+      console.error('Invalid input.');
       return;
     }
 
@@ -56,6 +56,6 @@ export async function cp(args) {
     });
 
   } catch (err) {
-    console.error(`Error: ${err.message}`);
+    console.error('Operation failed.');
   }
 }
